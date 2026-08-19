@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ronda relámpago — Compartir el proyecto en 4 frases</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turquoise: #6BC7BF;
+    --turquoise-deep: #3F9C94;
+    --violet: #9B78D0;
+    --violet-deep: #6E4CA6;
+    --red: #D07A80;
+    --red-deep: #A8545A;
+    --green: #A6CE78;
+    --green-deep: #79A24D;
+
+    --paper: #FBF1E9;
+    --paper-2: #F5E7DC;
+    --card: #FEFAF6;
+    --line: #E7D6C7;
+
+    --ink: #4A4038;
+    --ink-soft: #6E6155;
+    --ink-deep: #392F27;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 56px 34px 80px;
+  }
+
+  header{
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--violet-deep);
+    margin-bottom: 14px;
+  }
+
+  h1{
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.12;
+    margin: 0 0 12px;
+    color: var(--ink-deep);
+  }
+
+  .subtitle{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 58ch;
+    margin: 0 auto;
+  }
+
+  /* rules of the game */
+  .rules{
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 30px 0 44px;
+  }
+
+  .rule{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13.5px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .rule .ic{
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    color: var(--violet-deep);
+  }
+
+  .section-label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 22px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+
+  /* the four items */
+  .items{
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 50px;
+  }
+
+  .item{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 26px;
+    display: flex;
+    gap: 22px;
+    align-items: flex-start;
+  }
+
+  .item .n{
+    font-family: 'Newsreader', serif;
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 42px;
+    text-align: center;
+  }
+
+  .i1{ border-left: 4px solid var(--turquoise); }
+  .i1 .n{ color: var(--turquoise-deep); }
+  .i2{ border-left: 4px solid var(--green); }
+  .i2 .n{ color: var(--green-deep); }
+  .i3{ border-left: 4px solid var(--violet); }
+  .i3 .n{ color: var(--violet-deep); }
+  .i4{ border-left: 4px solid var(--red); }
+  .i4 .n{ color: var(--red-deep); }
+
+  .item h3{
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-deep);
+    margin: 2px 0 8px;
+  }
+
+  .item .frase{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-deep);
+    margin: 0;
+    line-height: 1.35;
+  }
+
+  .item .frase .blank{
+    border-bottom: 1.5px dashed var(--ink-soft);
+    padding: 0 30px;
+  }
+
+  .item .hint{
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 8px 0 0;
+  }
+
+  /* closing note */
+  .note{
+    background: linear-gradient(160deg, var(--card), var(--paper-2));
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    border-radius: 10px;
+    padding: 24px 28px;
+  }
+  .note p{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 16.5px;
+    color: var(--ink-deep);
+    margin: 0;
+    max-width: 64ch;
+  }
+  .note strong{ font-style: normal; font-weight: 600; }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 46px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  @media (max-width: 620px){
+    .wrap{ padding: 40px 20px 60px; }
+    .item{ padding: 20px; gap: 16px; }
+    .item .n{ font-size: 28px; width: 32px; }
+    .item .frase{ font-size: 17px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">ME308 · Encuentro 3 · Trabajo en grupos por nivel</div>
+    <h1>Ronda relámpago</h1>
+    <p class="subtitle">Contale a tu grupo tu proyecto en cuatro frases. Sin rodeos, sin preámbulos: solo las cuatro.</p>
+  </header>
+
+  <div class="rules">
+    <div class="rule"><span class="ic">⏱</span> 2 minutos por persona</div>
+    <div class="rule"><span class="ic">4</span> frases, ni una más</div>
+    <div class="rule"><span class="ic">→</span> Todos pasan antes de conversar</div>
+  </div>
+
+  <div class="section-label">Completá estas cuatro frases</div>
+
+  <div class="items">
+
+    <div class="item i1">
+      <div class="n">1</div>
+      <div>
+        <h3>Territorio y sujetos</h3>
+        <p class="frase">"Mi proyecto es con <span class="blank"></span>, en <span class="blank"></span>."</p>
+        <p class="hint">Quiénes y dónde. Una sola frase.</p>
+      </div>
+    </div>
+
+    <div class="item i2">
+      <div class="n">2</div>
+      <div>
+        <h3>El problema</h3>
+        <p class="frase">"Lo que busco atender es <span class="blank"></span>."</p>
+        <p class="hint">En afirmación, no en pregunta. Lo que ocurre, no lo que vas a hacer.</p>
+      </div>
+    </div>
+
+    <div class="item i3">
+      <div class="n">3</div>
+      <div>
+        <h3>La apuesta tecnopedagógica</h3>
+        <p class="frase">"Con la estrategia de <span class="blank"></span> y <span class="blank"></span> como tecnología, para desarrollar <span class="blank"></span>."</p>
+        <p class="hint">Qué metodología, qué tecnología, para qué capacidad.</p>
+      </div>
+    </div>
+
+    <div class="item i4">
+      <div class="n">4</div>
+      <div>
+        <h3>Lo que me quedó abierto</h3>
+        <p class="frase">"La tensión o pregunta que todavía me resuena es <span class="blank"></span>."</p>
+        <p class="hint">Aquello que no terminaste de resolver. Guardá esta frase: la vamos a necesitar después.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <p><strong>Después de la ronda:</strong> con las cuatro frases de cada quien sobre la mesa —sobre todo las últimas—, el grupo va a construir juntos una pregunta de investigación. Escuchen con atención lo que quedó abierto en los demás: puede que varias resuenen entre sí.</p>
+  </div>
+
+  <footer>
+    Maestría en Educación · Seminario ME308 · Prof. Liliana Carina Quintero
+  </footer>
+
+</div>
+</body>
+</html>
