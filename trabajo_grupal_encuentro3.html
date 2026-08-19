@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trabajo en grupos — Ronda relámpago y pregunta de investigación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turquoise: #6BC7BF;
+    --turquoise-deep: #3F9C94;
+    --violet: #9B78D0;
+    --violet-deep: #6E4CA6;
+    --red: #D07A80;
+    --red-deep: #A8545A;
+    --green: #A6CE78;
+    --green-deep: #79A24D;
+
+    --paper: #FBF1E9;
+    --paper-2: #F5E7DC;
+    --card: #FEFAF6;
+    --line: #E7D6C7;
+
+    --ink: #4A4038;
+    --ink-soft: #6E6155;
+    --ink-deep: #392F27;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 56px 34px 80px;
+  }
+
+  header.main{
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--violet-deep);
+    margin-bottom: 14px;
+  }
+
+  h1{
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 5vw, 44px);
+    line-height: 1.12;
+    margin: 0 0 12px;
+    color: var(--ink-deep);
+  }
+
+  .subtitle{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 auto;
+  }
+
+  /* part divider */
+  .part-head{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 56px 0 8px;
+  }
+  .part-head:first-of-type{ margin-top: 40px; }
+
+  .part-badge{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--violet);
+    padding: 5px 12px;
+    border-radius: 100px;
+    flex-shrink: 0;
+  }
+  .part-head .line{ flex:1; height:1px; background: var(--line); }
+
+  .part-title{
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    font-size: 25px;
+    color: var(--ink-deep);
+    margin: 0 0 6px;
+  }
+  .part-lead{
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0 0 26px;
+    max-width: 66ch;
+  }
+
+  /* rules */
+  .rules{
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 0 0 30px;
+  }
+  .rule{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 100px;
+    padding: 9px 18px;
+    font-size: 13px;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rule .ic{
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    color: var(--violet-deep);
+  }
+
+  /* four items */
+  .items{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .item{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 22px 24px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .item .n{
+    font-family: 'Newsreader', serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1;
+    flex-shrink: 0;
+    width: 40px;
+    text-align: center;
+  }
+  .i1{ border-left: 4px solid var(--turquoise); }
+  .i1 .n{ color: var(--turquoise-deep); }
+  .i2{ border-left: 4px solid var(--green); }
+  .i2 .n{ color: var(--green-deep); }
+  .i3{ border-left: 4px solid var(--violet); }
+  .i3 .n{ color: var(--violet-deep); }
+  .i4{ border-left: 4px solid var(--red); }
+  .i4 .n{ color: var(--red-deep); }
+
+  .item h3{
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--ink-deep);
+    margin: 2px 0 8px;
+  }
+  .item .frase{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--ink-deep);
+    margin: 0;
+    line-height: 1.35;
+  }
+  .item .frase .blank{
+    border-bottom: 1.5px dashed var(--ink-soft);
+    padding: 0 26px;
+  }
+  .item .hint{
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin: 8px 0 0;
+  }
+
+  /* part B — criteria */
+  .criteria{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 26px 30px;
+    margin-bottom: 22px;
+  }
+  .criteria h4{
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--violet-deep);
+    margin: 0 0 16px;
+  }
+  .criteria ul{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .criteria li{
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 12px;
+    font-size: 15px;
+    color: var(--ink);
+    max-width: 70ch;
+  }
+  .criteria li:last-child{ margin-bottom: 0; }
+  .criteria li::before{
+    content: "";
+    position: absolute;
+    left: 4px; top: 9px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+  }
+
+  /* examples */
+  .examples{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .ex-label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 2px;
+  }
+  .example{
+    background: linear-gradient(160deg, var(--card), var(--paper-2));
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--turquoise);
+    border-radius: 10px;
+    padding: 22px 26px;
+  }
+  .example p{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 18.5px;
+    color: var(--ink-deep);
+    margin: 0;
+    line-height: 1.4;
+  }
+  .example:nth-child(3){ border-left-color: var(--green); }
+
+  /* affinar note */
+  .afinar{
+    background: var(--card);
+    border: 1px dashed var(--red);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin-bottom: 26px;
+  }
+  .afinar .h{
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--red-deep);
+    margin: 0 0 10px;
+  }
+  .afinar p{
+    font-size: 14.5px;
+    color: var(--ink);
+    margin: 0;
+    max-width: 68ch;
+  }
+  .afinar em{
+    font-family: 'Newsreader', serif;
+    font-size: 16px;
+    color: var(--ink-deep);
+  }
+
+  .producto{
+    background: linear-gradient(160deg, var(--card), var(--paper-2));
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--violet);
+    border-radius: 10px;
+    padding: 20px 26px;
+  }
+  .producto p{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: var(--ink-deep);
+    margin: 0;
+    max-width: 66ch;
+  }
+  .producto strong{ font-style: normal; font-weight: 600; }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 50px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+    text-align: center;
+  }
+
+  @media (max-width: 620px){
+    .wrap{ padding: 40px 20px 60px; }
+    .item{ padding: 18px; gap: 14px; }
+    .item .n{ font-size: 26px; width: 30px; }
+    .item .frase{ font-size: 16px; }
+    .example p{ font-size: 16.5px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="main">
+    <div class="eyebrow">ME308 · Encuentro 3 · Trabajo en grupos por nivel</div>
+    <h1>Contar, escuchar, preguntar</h1>
+    <p class="subtitle">Primero cada quien cuenta su proyecto en cuatro frases. Después, de lo que quedó abierto, el grupo construye una pregunta que valga la pena investigar.</p>
+  </header>
+
+  <!-- PARTE A -->
+  <div class="part-head">
+    <span class="part-badge">Parte A</span>
+    <span class="line"></span>
+  </div>
+  <h2 class="part-title">Ronda relámpago</h2>
+  <p class="part-lead">Contale a tu grupo tu proyecto en cuatro frases. Sin rodeos ni preámbulos: solo las cuatro.</p>
+
+  <div class="rules">
+    <div class="rule"><span class="ic">⏱</span> 2 minutos por persona</div>
+    <div class="rule"><span class="ic">4</span> frases, ni una más</div>
+    <div class="rule"><span class="ic">→</span> Todos pasan antes de conversar</div>
+  </div>
+
+  <div class="items">
+    <div class="item i1">
+      <div class="n">1</div>
+      <div>
+        <h3>Territorio y sujetos</h3>
+        <p class="frase">"Mi proyecto es con <span class="blank"></span>, en <span class="blank"></span>."</p>
+        <p class="hint">Quiénes y dónde. Una sola frase.</p>
+      </div>
+    </div>
+    <div class="item i2">
+      <div class="n">2</div>
+      <div>
+        <h3>El problema</h3>
+        <p class="frase">"Lo que busco atender es <span class="blank"></span>."</p>
+        <p class="hint">En afirmación, no en pregunta. Lo que ocurre, no lo que vas a hacer.</p>
+      </div>
+    </div>
+    <div class="item i3">
+      <div class="n">3</div>
+      <div>
+        <h3>La apuesta tecnopedagógica</h3>
+        <p class="frase">"Con la estrategia de <span class="blank"></span> y <span class="blank"></span> como tecnología, para desarrollar <span class="blank"></span>."</p>
+        <p class="hint">Qué metodología, qué tecnología, para qué capacidad.</p>
+      </div>
+    </div>
+    <div class="item i4">
+      <div class="n">4</div>
+      <div>
+        <h3>Lo que me quedó abierto</h3>
+        <p class="frase">"La tensión o pregunta que todavía me resuena es <span class="blank"></span>."</p>
+        <p class="hint">Aquello que no terminaste de resolver. Guardá esta frase: la vamos a necesitar en la Parte B.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PARTE B -->
+  <div class="part-head">
+    <span class="part-badge">Parte B</span>
+    <span class="line"></span>
+  </div>
+  <h2 class="part-title">De lo que quedó abierto, a una pregunta de investigación</h2>
+  <p class="part-lead">Con las cuartas frases de cada quien sobre la mesa, busquen una tensión que se repita o que resuene entre varios. De ahí nace la pregunta del grupo.</p>
+
+  <div class="criteria">
+    <h4>Qué hace que una pregunta sea de investigación</h4>
+    <ul>
+      <li>Nace de una tensión real del intercambio, no de un tema general.</li>
+      <li>No se responde sola: su respuesta no está ya puesta en cómo se formula.</li>
+      <li>No se resuelve con un sí/no ni con un dato: abre algo que hay que ir a indagar.</li>
+      <li>Es investigable con los medios de una escuela.</li>
+      <li>Apunta a lo que se busca comprender —el efecto, lo que se pone en juego—, no a lo que se ve desde afuera.</li>
+    </ul>
+  </div>
+
+  <div class="examples">
+    <div class="ex-label">Dos preguntas que sí abren</div>
+    <div class="example">
+      <p>"¿Qué cambia en la relación de los estudiantes con una práctica que ya hacían por fuera de la escuela, cuando pasa a ser parte de una tarea escolar?"</p>
+    </div>
+    <div class="example">
+      <p>"¿Qué lugar se le viene asignando a las lenguas originarias en el aula más allá de su función de puente hacia el español?"</p>
+    </div>
+  </div>
+
+  <div class="afinar">
+    <div class="h">Una pista para afinar</div>
+    <p>Antes de cerrar la pregunta, léanla y pregúntense: <em>¿ya sé lo que voy a responder? ¿La estoy formulando de un modo que me da la razón?</em> Si es así, todavía es una afirmación disfrazada de pregunta. Denle otra vuelta hasta que su respuesta sea genuinamente incierta.</p>
+  </div>
+
+  <div class="producto">
+    <p><strong>Al cierre:</strong> dejen la pregunta escrita. Una persona del grupo la va a compartir en la puesta en común, junto con la tensión de la que nació.</p>
+  </div>
+
+  <footer>
+    Maestría en Educación · Seminario ME308 · Prof. Liliana Carina Quintero
+  </footer>
+
+</div>
+</body>
+</html>
