@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actividad 2 · Grupo L — Lo que sostiene los proyectos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --turquoise: #6BC7BF;
+    --turquoise-deep: #3F9C94;
+    --violet: #9B78D0;
+    --violet-deep: #6E4CA6;
+    --red: #D07A80;
+    --red-deep: #A8545A;
+    --green: #A6CE78;
+    --green-deep: #79A24D;
+
+    --paper: #FBF1E9;
+    --paper-2: #F5E7DC;
+    --card: #FEFAF6;
+    --line: #E7D6C7;
+
+    --ink: #4A4038;
+    --ink-soft: #6E6155;
+    --ink-deep: #392F27;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin:0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 60px 34px 90px;
+  }
+
+  header.main{
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 34px;
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--turquoise-deep);
+    margin-bottom: 16px;
+  }
+
+  h1{
+    font-family: 'Newsreader', serif;
+    font-weight: 500;
+    font-size: clamp(30px, 4.6vw, 42px);
+    line-height: 1.14;
+    margin: 0 0 14px;
+    color: var(--ink-deep);
+  }
+
+  .subtitle{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--ink-soft);
+    max-width: 64ch;
+    margin: 0;
+  }
+
+  .corpus-note{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+  }
+
+  section{ margin-bottom: 58px; }
+
+  .section-label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--line);
+  }
+
+  .section-title{
+    font-family: 'Newsreader', serif;
+    font-weight: 600;
+    font-size: 23px;
+    color: var(--ink-deep);
+    margin: 0 0 26px;
+  }
+
+  .bar-row{
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 13px;
+  }
+
+  .bar-label{
+    font-size: 14px;
+    color: var(--ink);
+    width: 250px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+
+  .bar-track{
+    flex: 1;
+    height: 23px;
+    background: var(--paper-2);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-fill{
+    height: 100%;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 9px;
+    min-width: 24px;
+  }
+
+  .bar-fill span{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .fill-turquoise{ background: var(--turquoise); }
+  .fill-green{ background: var(--green); }
+  .fill-violet{ background: var(--violet); }
+  .fill-red{ background: var(--red); }
+
+  .strength{ margin-bottom: 22px; }
+  .strength .bar-row{ margin-bottom: 6px; }
+  .strength .glosa{
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin: 0 0 0 266px;
+    max-width: 56ch;
+  }
+
+  @media (max-width: 680px){
+    .strength .glosa{ margin-left: 0; margin-top: 4px; }
+    .bar-label{ width: 100%; text-align: left; margin-bottom: 5px; }
+    .bar-row{ flex-direction: column; align-items: stretch; gap: 4px; }
+  }
+
+  .closing{
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--violet);
+    border-radius: 6px;
+    padding: 30px 32px;
+  }
+
+  .closing p{
+    font-family: 'Newsreader', serif;
+    font-style: italic;
+    font-size: 17.5px;
+    color: var(--ink-deep);
+    margin: 0;
+    max-width: 66ch;
+    line-height: 1.5;
+  }
+
+  footer{
+    border-top: 1px solid var(--line);
+    padding-top: 22px;
+    margin-top: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 620px){
+    .wrap{ padding: 40px 20px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="main">
+    <div class="eyebrow">ME308 · Tecnología e Innovación III · Actividad 2 · Grupo L</div>
+    <h1>Lo que sostiene los proyectos</h1>
+    <p class="subtitle">Una mirada de conjunto sobre las producciones del grupo: primero el panorama y lo que ya funciona.</p>
+    <div class="corpus-note">Corpus analizado: 20 producciones del Grupo L</div>
+  </header>
+
+  <!-- PANORAMA -->
+  <section>
+    <div class="section-label">Panorama del grupo</div>
+    <h2 class="section-title">Niveles educativos que aparecen</h2>
+
+    <div class="bar-row"><div class="bar-label">Media Superior / Bachillerato</div><div class="bar-track"><div class="bar-fill fill-turquoise" style="width:100%"><span>7</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Secundaria / Telesecundaria</div><div class="bar-track"><div class="bar-fill fill-turquoise" style="width:86%"><span>6</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Primaria</div><div class="bar-track"><div class="bar-fill fill-turquoise" style="width:57%"><span>4</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Educación Inicial</div><div class="bar-track"><div class="bar-fill fill-turquoise" style="width:29%"><span>2</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Superior</div><div class="bar-track"><div class="bar-fill fill-turquoise" style="width:14%"><span>1</span></div></div></div>
+  </section>
+
+  <section>
+    <div class="section-label">Panorama del grupo</div>
+    <h2 class="section-title">Temas y problemáticas que se abordan</h2>
+
+    <div class="bar-row"><div class="bar-label">Comprensión lectora</div><div class="bar-track"><div class="bar-fill fill-green" style="width:100%"><span>4</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Brecha digital / TIC</div><div class="bar-track"><div class="bar-fill fill-green" style="width:75%"><span>3</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Identidad nacional / histórica</div><div class="bar-track"><div class="bar-fill fill-green" style="width:50%"><span>2</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Neurodivergencia / inclusión</div><div class="bar-track"><div class="bar-fill fill-green" style="width:50%"><span>2</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Socioemocional / convivencia</div><div class="bar-track"><div class="bar-fill fill-green" style="width:50%"><span>2</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Problemática ambiental</div><div class="bar-track"><div class="bar-fill fill-green" style="width:50%"><span>2</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Rendimiento académico / matemáticas</div><div class="bar-track"><div class="bar-fill fill-green" style="width:50%"><span>2</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Deserción escolar</div><div class="bar-track"><div class="bar-fill fill-green" style="width:25%"><span>1</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Evaluación formativa / gestión</div><div class="bar-track"><div class="bar-fill fill-green" style="width:25%"><span>1</span></div></div></div>
+    <div class="bar-row"><div class="bar-label">Alimentación saludable</div><div class="bar-track"><div class="bar-fill fill-green" style="width:25%"><span>1</span></div></div></div>
+  </section>
+
+  <!-- FORTALEZAS -->
+  <section>
+    <div class="section-label">Rasgos que se repiten · sobre 20 producciones</div>
+    <h2 class="section-title">Lo que sostiene las producciones</h2>
+
+    <div class="strength">
+      <div class="bar-row"><div class="bar-label">Instrumento diagnóstico propio y diferenciado</div><div class="bar-track"><div class="bar-fill fill-violet" style="width:100%"><span>9</span></div></div></div>
+      <p class="glosa">El trabajo diseña su propio instrumento, adaptado a su población, y no se conforma con mencionarlo.</p>
+    </div>
+
+    <div class="strength">
+      <div class="bar-row"><div class="bar-label">Anclaje en un dato o problema real y verificable</div><div class="bar-track"><div class="bar-fill fill-violet" style="width:100%"><span>9</span></div></div></div>
+      <p class="glosa">El proyecto parte de algo institucional, normativo o estadístico concreto, no de una percepción vaga.</p>
+    </div>
+
+    <div class="strength">
+      <div class="bar-row"><div class="bar-label">Estudiantes como productores, no solo receptores</div><div class="bar-track"><div class="bar-fill fill-red" style="width:44%"><span>4</span></div></div></div>
+      <p class="glosa">Los estudiantes generan reactivos, propuestas o contenido propio, en lugar de solo recibir información.</p>
+    </div>
+  </section>
+
+  <div class="closing">
+    <p>Estos rasgos no aparecen del mismo modo en todos los trabajos. Juntos dibujan un piso común desde el cual seguir preguntando y problematizando las propias producciones.</p>
+  </div>
+
+  <footer>
+    Maestría en Educación · Seminario ME308 · Prof. Liliana Carina Quintero
+  </footer>
+
+</div>
+</body>
+</html>
